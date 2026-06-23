@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "sentforge-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "sentforge", "run", "dev"],
+      "port": 3000
+    }
+  ]
+}

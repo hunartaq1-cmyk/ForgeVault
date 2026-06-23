@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+/* next-themes toggles a `.dark` class on <html>; make `dark:` utilities follow it. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ================================================================== */
+/*  LIGHT — warm "paper" editorial (not sterile pure-white)            */
+/* ================================================================== */
+:root {
+  --background: #f3efe7;
+  --background-elevated: #fbf9f4;
+  --surface: #ece7dc;
+  --surface-2: #e3ddcf;
+  --border: rgba(28, 24, 18, 0.14);
+  --border-strong: rgba(28, 24, 18, 0.26);
+
+  --foreground: #161310;
+  --foreground-muted: #5b5448;
+  --foreground-subtle: #8a8275;
+
+  --accent: #d9431a;        /* molten ember — the one signature colour */
+  --accent-foreground: #fbf9f4;
+  --accent-soft: #f0613a;
+  --spark: #1f6f63;         /* deep teal "sentinel" micro-accent, used rarely */
+
+  --grain-opacity: 0.05;
+  --radius: 4px;
+}
+
+/* ================================================================== */
+/*  DARK — cinematic near-black + molten ember (DEFAULT)               */
+/* ================================================================== */
+.dark {
+  --background: #0a0a0b;
+  --background-elevated: #121113;
+  --surface: #171619;
+  --surface-2: #201e22;
+  --border: rgba(238, 232, 222, 0.12);
+  --border-strong: rgba(238, 232, 222, 0.24);
+
+  --foreground: #f4f0e8;     /* warm bone, not #fff */
+  --foreground-muted: #a39c90;
+  --foreground-subtle: #6f6a60;
+
+  --accent: #ff5e33;         /* molten ember */
+  --accent-foreground: #0a0a0b;
+  --accent-soft: #ff7d57;
+  --spark: #6fe3c8;          /* electric teal "sentinel" micro-accent */
+
+  --grain-opacity: 0.06;
+}
+
+/* ---- Tailwind token bridge ---- */
+@theme inline {
+  --color-background: var(--background);
+  --color-background-elevated: var(--background-elevated);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-spark: var(--spark);
+
+  /* Back-compat aliases (older components reference these) */
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-foreground);
+  --color-secondary: var(--spark);
+  --color-ember: var(--accent);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ================================================================== */
+/*  Base                                                               */
+/* ================================================================== */
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv01";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-bricolage), var(--font-inter), sans-serif;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--foreground-subtle); background-clip: content-box; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ================================================================== */
+/*  Editorial type helpers                                             */
+/* ================================================================== */
+.font-serif-italic {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.text-accent { color: var(--accent); }
+
+/* Oversized display clamp */
+.display {
+  font-family: var(--font-bricolage), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+/* Mono eyebrow / index label */
+.label {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--foreground-subtle);
+}
+
+/* ================================================================== */
+/*  Texture & motion utilities                                        */
+/* ================================================================== */
+
+/* Film grain overlay (added once, fixed, via <Grain/>). */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: soft-light; /* gentle on the light "paper" theme */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark .grain {
+  mix-blend-mode: overlay; /* punchier glow on near-black */
+}
+
+/* Hairline ruled divider, editorial */
+.rule {
+  height: 1px;
+  width: 100%;
+  background: var(--border);
+}
+
+/* Subtle technical grid + dot textures (kept restrained — not aurora blobs) */
+.bg-grid {
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.5;
+}
+.bg-dots {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Thin column grid backdrop */
+.bg-columns {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent,
+    transparent calc(8.333% - 1px),
+    var(--border) calc(8.333% - 1px),
+    var(--border) 8.333%
+  );
+  opacity: 0.4;
+}
+
+.mask-fade-b {
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* Marquee */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 40s linear infinite; }
+.animate-marquee-fast { animation: marquee 22s linear infinite; }
+
+/* Animated link underline (draws in on hover) */
+.link-underline {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover { background-size: 100% 1.5px; }
+
+/* Live dot */
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.7; }
+  75%, 100% { transform: scale(2.6); opacity: 0; }
+}
+.animate-ping-soft { animation: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+/* Reveal-on-scroll fallback (when JS/GSAP unavailable) */
+.reveal-line { overflow: hidden; }
+
+/* ================================================================== */
+/*  Reduced motion                                                    */
+/* ================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain { display: none; }
+}
